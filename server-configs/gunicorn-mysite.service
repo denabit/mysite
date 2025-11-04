@@ -1,0 +1,24 @@
+[Unit]
+Description=gunicorn daemon for mysite
+Requires=gunicorn-mysite.socket
+After=network.target
+
+[Service]
+User=django
+Group=www-data
+WorkingDirectory=/srv/mysite
+Environment="PATH=/srv/mysite/.venv/bin"
+Environment="DJANGO_SETTINGS_MODULE=mysite.settings"
+ExecStart=/srv/mysite/.venv/bin/gunicorn \
+    --access-logfile - \
+    --workers 3 \
+    --bind unix:/run/gunicorn-mysite.sock \
+    mysite.wsgi:application
+Restart=always
+RuntimeDirectory=gunicorn
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target
+
+

@@ -1,0 +1,12 @@
+[Unit]
+Description=gunicorn socket for mysite
+
+[Socket]
+ListenStream=/run/gunicorn-mysite.sock
+SocketUser=www-data
+SocketGroup=www-data
+
+[Install]
+WantedBy=sockets.target
+
+
